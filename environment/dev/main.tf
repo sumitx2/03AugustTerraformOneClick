@@ -25,9 +25,3 @@ module "VM" {
     vmm = var.vmp
     depends_on = [ module.SUBNET, module.PUBLICIP ]
 }
-
-module "BASTION" {
-    source = "../../modules/azurerm_bastion"
-    bastionm = var.bastionp
-    depends_on = [ module.SUBNET, module.PUBLICIP ]
-}

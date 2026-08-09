@@ -16,24 +16,32 @@ vnetsp ={
 
 subnetsp = {
     subnet1 ={
-        name="frontend_subnet"
+        name = "frontend_subnet"
         resource_group_name ="gopu1"
         virtual_network_name ="vnet1"
-        address_prefixes= "192.168.0.1/24"
+        address_prefixes= ["192.168.0.0/24"]
     }
-    subnet1 ={
-        name="frontend_subnet"
+    subnet2 ={
+        name="backend_subnet"
         resource_group_name ="gopu1"
         virtual_network_name ="vnet1"
-        address_prefixes= "192.168.0.2/24"
+        address_prefixes= ["192.168.1.0/24"]
     }
 }
 
 public_ipp = {
-    public_ip_name = "publicIP"
+    pip1 ={
+    public_ip_name = "PIP1"
   resource_group_name="gopu1"
   location ="centralindia"
-  allocation_method = "static"
+  allocation_method = "Static"
+}
+ pip2 ={
+    public_ip_name = "PIP2"
+  resource_group_name="gopu1"
+  location ="centralindia"
+  allocation_method = "Static"
+}
 }
 
 vmp = {
@@ -44,16 +52,16 @@ vmp = {
         resource_group_name="gopu1"
         subnet_name="frontend_subnet"
         virtual_network_name="vnet1"
-        pip_name="publicIP"
+        pip_name="PIP1"
     }
      vm2={
-        vm_name = "backendVM"
+        vm_name = "BackendVM"
         nic_name = "Nic2"
         location = "centralindia"
         resource_group_name="gopu1"
         subnet_name="backend_subnet"
         virtual_network_name="vnet1"
-        pip_name="publicIP"
+        pip_name="PIP2"
     }
 
 }
