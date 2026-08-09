@@ -22,6 +22,7 @@ resource "azurerm_linux_virtual_machine" "example" {
   size                = "Standard_D2s_v3"
   admin_username      = "rajpoot1992"
   admin_password      = "rajpoot@1992"
+  disable_password_authentication = false
   network_interface_ids = [azurerm_network_interface.NIC[each.key].id]
 
   os_disk {
